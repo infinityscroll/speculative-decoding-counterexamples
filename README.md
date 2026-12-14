@@ -1,6 +1,6 @@
 # Verifying multiple drafts without replacement
 
-[**Try the four-token calculator**](https://infinityscroll.github.io/speculative-decoding-counterexamples/) · [Reverse the gap](https://infinityscroll.github.io/speculative-decoding-counterexamples/#3,5,5,5,9,5,5,5,1) · [Download the verifier](https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.2.0)
+[**Try the four-token calculator**](https://infinityscroll.github.io/speculative-decoding-counterexamples/) · [Open in Colab](https://colab.research.google.com/github/infinityscroll/speculative-decoding-counterexamples/blob/main/verify_drafts.ipynb) · [Reverse the gap](https://infinityscroll.github.io/speculative-decoding-counterexamples/#3,5,5,5,9,5,5,5,1) · [Download the verifier](https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.2.0)
 
 The calculator enumerates both sampling laws using rational arithmetic. Run `python3 -B check_demo.py` with Node.js installed to compare it against an independently implemented maximum flow on 135 inputs under each law.
 
@@ -9,6 +9,8 @@ The calculator enumerates both sampling laws using rational arithmetic. Run `pyt
 The [new verifier](verifier/README.md) goes from calculating the best possible one-step acceptance rate to choosing an output token. Its [proposed proof](verifier/THEOREM.md) covers any number of distinct successive draws. Exact checks matched maximum flow in 215 small cases. [Whisper and Pythia replays](verifier/REPLAY.md) test the bounded version at vocabulary scale. This is a Codex-developed research prototype awaiting independent review.
 
 ## Two ways to test the verifier
+
+[Run the notebook](verify_drafts.ipynb) to change the draft weights, check the exact output probabilities and recompute the grouped bounds. The notebook needs Python, NumPy and access to the pinned GitHub archive.
 
 * **[A tree with two proposals per node](univer/README.md).** On the UniVer reproduction's small synthetic fixture, replacing sequential RRSw with the joint selector raises expected accepted depth from **3.859 to 4.773 out of five** under fresh proposals and fixed node scores. Both methods reach depth five on the original fixed sample. The adapter calls the pinned upstream branch. This comparison concerns its RRSw baseline only.
 * **[Three proposals over a full vocabulary](grouped/README.md).** A new construction reduces the decision to 320 groups on five saved Whisper and Pythia inputs. Integer bounds put the guaranteed hit rate **within 0.0054 percentage points of optimal** on each input. The exact reference and the numerical C++ prototype have separate checks. No end-to-end speedup has been established.

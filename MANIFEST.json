@@ -26,8 +26,8 @@
       "bytes": 786
     },
     "README.md": {
-      "sha256": "820d0a9e0a84f5ad23047ff9d2413f229344da7fbb2b204531648e4a5e453660",
-      "bytes": 7318
+      "sha256": "6631b006e232a2069f712094e544b7bf3e0a7979446a19b32469176e13bf00d5",
+      "bytes": 7676
     },
     "REPORT.md": {
       "sha256": "63a406d05072f6d13b424ea3a3c7ab167759e09962fc7751a6b07be5817a0bac",
@@ -208,6 +208,10 @@
     "whisper/verify.py": {
       "sha256": "36f81985a2de637c82e51a5a0ee7d62a50dfe24b7e33a274ca4268c4477109ff",
       "bytes": 3718
+    },
+    "verify_drafts.ipynb": {
+      "sha256": "9a4ba010ccb4b7850c0832dce37a99f8be3dd67c2e94b5ef1d1f5d873d28024c",
+      "bytes": 11816
     }
   },
   "source_pdf_sha256": "9df97ac3c93f77bde2f805382b3b523b26e4175c15880302d021c897e9edba7b",
