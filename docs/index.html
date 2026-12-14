@@ -73,6 +73,12 @@
 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/tree/main/grouped">Inspect the proof and code ↗</a> &nbsp; <a href="https://colab.research.google.com/github/infinityscroll/speculative-decoding-counterexamples/blob/main/verify_drafts.ipynb">Open the notebook in Colab ↗</a>
 </section>
 <section class="story">
+<p class="label">Checking a different benchmark</p>
+<h2>Can a better local choice hurt the whole tree?</h2>
+<p>Yes. In the Hierarchical Speculative Decoding project’s 24 default synthetic CPU tests, choosing jointly among siblings raised average tokens per step from 2.642 to 2.768. In 96 additional cases, the new method led in 94. Tree HSD won twice on deeper trees. The number of tokens per step alone cannot tell us which implementation runs faster.</p>
+<a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/tree/main/hsd">Run all 120 cases and inspect the two losses ↗</a>
+</section>
+<section class="story">
 <p class="label">From one step to a tree</p>
 <h2>How far can a verifier follow the drafts?</h2>
 <p>In a synthetic tree with two proposals per step, a sequential verifier accepts <strong>3.86 of five</strong> edges on average. Choosing jointly raises that to <strong>4.77</strong>. Both use the same proposal law and preserve the target distribution.</p>
@@ -87,6 +93,6 @@
 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.2.0">Download the verifier and six model checks ↗</a>
 </section>
 </main>
-<footer>14 December 2026 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/issues/new">Share a reproduction ↗</a></footer>
+<footer>14 December 2026 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/issues/new?template=reproduction.md">Share a reproduction ↗</a></footer>
 </body>
 </html>

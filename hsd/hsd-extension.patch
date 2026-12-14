@@ -1,0 +1,485 @@
+diff --git a/tree-hsd/README.md b/tree-hsd/README.md
+index 53bf206..e3c14dc 100644
+--- a/tree-hsd/README.md
++++ b/tree-hsd/README.md
+@@ -33,6 +33,9 @@ Requirements: the EAGLE-3H requirements (transformers 4.47.1), PyTorch 2.x, and
+ ```bash
+ # exact checks, CPU
+ python verify_hsd_exact.py
++python verify_sampled_tree_wor.py --ss  # optional one-step successive-sampling comparator
++python test_ss_exact.py --smoke        # one case, including subset cuts and joint-law checks
++python test_ss_exact.py --draws 1024   # all default cases plus paired simulations
+ python verify_sampled_tree_wor.py spines=1
+ python verify_sampled_tree_wor.py spines=1 extra=1
+
+@@ -52,3 +55,19 @@ python analyze_tree.py runs/x
+
+ `tree_bench.py --help` and its docstring list the configurations; add `--shadow 8` to run both verifiers eight more
+ times per step on the same tree for the `*_hsd` configurations.
++
++## Optional exact sibling comparator
++
++`--ss` adds a one-step comparator for the sampled trees. It selects among the ordered siblings jointly,
++then recurses into the accepted child. The objective is the probability of selecting a sibling at the current
++node. A strategy that accounts for later tokens can perform better on a whole tree. The default output
++is unchanged. This check uses the small CPU fixtures only, with Python 3.10+ and NumPy.
++
++`verify_ss_exact.py` integrates the selector's random choices for each ordered tuple. The test checks the
++one-step target marginal and subset-cut optimum with exact fractions, then uses the same floating-point
++tree enumeration and three-token target law as the other verifiers. The optional simulation draws common
++trees and samples verifier choices independently. Each counts row contains RRSw length, HSD length,
++SS length and frequency. Length includes the final target token.
++
++`ss_reference.py` is the unmodified [MIT-licensed reference](https://github.com/infinityscroll/speculative-decoding-counterexamples/blob/275a3bddfe2cf6afef37c1ecb4b107429a9ed585/verifier/exact.py)
++(see `ss_reference.LICENSE`). The integration and tests were developed with Codex.
+diff --git a/tree-hsd/ss_reference.LICENSE b/tree-hsd/ss_reference.LICENSE
+new file mode 100644
+index 0000000..87f0ea1
+--- /dev/null
++++ b/tree-hsd/ss_reference.LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2026 Jitendra Prajapati
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/tree-hsd/ss_reference.py b/tree-hsd/ss_reference.py
+new file mode 100644
+index 0000000..b7ae4ee
+--- /dev/null
++++ b/tree-hsd/ss_reference.py
+@@ -0,0 +1,169 @@
++"""Optimal one-step verification given exact prefix probabilities. Fraction reference.
++All positive q. Token IDs in API are original indices. Internal indices are sorted.
++"""
++from fractions import Fraction as F
++from functools import lru_cache
++from itertools import combinations
++from collections import defaultdict
++import random, math
++zero,one=F(0),F(1)
++def norm(v):
++    w=tuple(map(F,v));s=sum(w)
++    if s<=0 or min(w)<0: raise ValueError('invalid weights')
++    return tuple(x/s for x in w)
++def cum(w):
++    z=[zero]
++    for x in w:z.append(z[-1]+x)
++    return z
++def increments(a):return [y-x for x,y in zip(a,a[1:])]
++
++def cdf(q,k):
++    """Exact prefix oracle for small cases, exponential when k varies."""
++    n=len(q)
++    masses=[zero]*(n+1)
++    prev={():one}
++    for depth in range(1,k+1):
++        cur={}
++        for s in combinations(range(n),depth):
++            rem=one-sum(q[i] for i in s)
++            cur[s]=sum(prev[s[:h]+s[h+1:]]*q[i]/(rem+q[i]) for h,i in enumerate(s))
++        prev=cur
++    for s,v in prev.items():masses[s[-1]+1]+=v
++    assert sum(masses)==one
++    return cum(masses[1:])
++
++def fit(c,G):
++    """Construct optimal selectable masses from ascending capacity ratios and prefix CDF G."""
++    C=cum(c)
++    n=len(c)
++    R=zero; A=[]
++    for j in range(n+1):
++        R=max(R,G[j]-C[j])
++        A.append(C[j]+R)
++    E=A[n]-G[n]
++    B=A[:]
++    for j in range(n,-1,-1):
++        E=min(E,A[j]-G[j])
++        B[j]-=E
++    assert B[0]==zero and B[n]==one and min(a-b for a,b in zip(B,G))>=0
++    b=increments(B)
++    assert sum(max(zero,x-y) for x,y in zip(b,c))==R
++    return B,R
++
++def race(left,right):
++    """P(sum of Exp(left) < sum of independent Exp(right)) for rate lists."""
++    v=[zero]+[one]*len(right)
++    for a in left[::-1]:
++        for j in range(1,len(v)):
++            b=right[-j]
++            v[j]=(a*v[j]+b*v[j-1])/(a+b)
++    return v[-1]
++
++def flat(q,ids,start,end):
++    # ids are the ordered sampled indices. B = [start,end).
++    k=len(ids)
++    h=next(s for s,x in enumerate(ids) if x>=start)
++    i=ids[h]
++    out={i:one}
++    if h+1==k or end==len(q):return out
++    Q=sum(q[start:end]); outside=sum(q[end:])
++    rates=[one]
++    for x in ids:rates.append(rates[-1]-q[x])
++    for l in range(h+1,k):
++        j=ids[l]
++        if j<start or q[j]<=q[i]:continue
++        slowed=[v*q[i]/(q[j]-q[i]) for v in rates[h+1:l+1]]
++        v=q[j]/Q * outside/rates[-1]*race(rates[l+1:],slowed)
++        out[j]=v;out[i]-=v
++    assert min(out.values())>=0 and sum(out.values())==one
++    return out
++
++def coin(prob,rng):
++    return rng.randrange(prob.denominator)<prob.numerator
++
++class Plan:
++    def __init__(self,p,q,k):
++        p,q=norm(p),norm(q)
++        if len(p)!=len(q) or min(q)<=0 or not 1<=k<=len(q):raise ValueError('incompatible laws')
++        self.n=len(p);self.k=k
++        self.order=sorted(range(self.n),key=lambda i:p[i]/q[i])
++        self.inv={t:i for i,t in enumerate(self.order)}
++        self.p=tuple(p[i] for i in self.order)
++        self.q=tuple(q[i] for i in self.order)
++        self.Q=cum(self.q)
++        self.G=cdf(self.q,k)
++        self.B,self.loss=fit(self.p,self.G)
++        self.b=increments(self.B)
++        self.residual=[max(zero,a-b) for a,b in zip(self.p,self.b)]
++        assert sum(self.residual)==self.loss
++        for arr in (increments(self.G),self.b):
++            s=[x/y for x,y in zip(arr,self.q)]
++            assert s==sorted(s)
++        # Each block stores exclusive right endpoint and common mass/weight.
++        self.initial=tuple((j+1,self.b[j]/self.q[j]) for j in range(self.n))
++
++    def transitions(self,state):
++        # One leading block is tight and can be emitted, or move mass
++        # between the first two blocks until one more constraint binds.
++        start,blocks=state
++        if not blocks:return
++        i,x=blocks[0]
++        L=self.Q[i]-self.Q[start]
++        slack=self.G[start]+L*x-self.G[i]
++        assert slack>=0
++        if slack==0:
++            yield one,(start,i),(i,blocks[1:])
++            return
++        j,y=blocks[1]
++        R=self.Q[j]-self.Q[i]
++        a=L*R*(y-x)/(L+R)
++        if a==0:
++            yield one,None,(start,((j,x),)+blocks[2:])
++            return
++        b=slack
++        if len(blocks)>2:b=min(b,R*(blocks[2][1]-y))
++        if b==0:
++            assert len(blocks)>2 and blocks[2][1]==y
++            yield one,None,(start,(blocks[0],)+blocks[2:])
++            return
++        assert a>0 and b>0
++        yield b/(a+b),None,(start,((j,x+a/L),)+blocks[2:])
++        if b==slack:
++            yield a/(a+b),(start,i),(i,((j,y+b/R),)+blocks[2:])
++        else:
++            yield a/(a+b),None,(start,((i,x-b/L),)+blocks[2:])
++
++    def blocks(self,rng):
++        state=(0,self.initial)
++        while state[1]:
++            items=list(self.transitions(state))
++            _,emitted,state=items[0 if len(items)==1 or coin(items[0][0],rng) else 1]
++            if emitted:yield emitted
++
++    def block_probabilities(self):
++        """Branch enumeration for tests only. Return chance of each block appearing."""
++        out=defaultdict(F)
++        def visit(state,w):
++            for chance,emitted,nxt in self.transitions(state):
++                if emitted:out[emitted]+=w*chance
++                if nxt[1]:visit(nxt,w*chance)
++        visit((0,self.initial),one)
++        return out
++
++    def select(self,drafts,rng=None):
++        """Return target token given one ordered successive draw of size k."""
++        if rng is None:rng=random.SystemRandom()
++        ids=[self.inv[i] for i in drafts];m=max(ids)
++        if len(set(ids))!=self.k or len(ids)!=self.k:raise ValueError('wrong draft set')
++        h,t=next((h,t) for h,t in self.blocks(rng) if h<=m<t)
++        options=flat(self.q,ids,h,t)
++        z=one
++        for j,v in options.items():
++            if coin(v/z,rng):break
++            z-=v
++        if coin(min(one,self.p[j]/self.b[j]),rng):return self.order[j]
++        tot=self.loss
++        for x,v in enumerate(self.residual):
++            if v and coin(v/tot,rng):return self.order[x]
++            tot-=v
++        raise ArithmeticError('missing residual')
+diff --git a/tree-hsd/test_ss_exact.py b/tree-hsd/test_ss_exact.py
+new file mode 100644
+index 0000000..740c75f
+--- /dev/null
++++ b/tree-hsd/test_ss_exact.py
+@@ -0,0 +1,136 @@
++"""Exercise the joint selector on the default sampled tree cases, CPU only."""
++
++import argparse
++import json
++import random
++from collections import Counter
++from fractions import Fraction
++from itertools import permutations
++from statistics import mean
++
++import verify_sampled_tree_wor as h
++from ss_reference import norm
++from verify_ss_exact import _plan, conditional, ss_tree
++
++METHODS = {"rrsw": h.rrsw_tree, "hsd": h.hsd_tree_wor, "ss": ss_tree}
++
++
++def check_node(p, q):
++    """Marginal and independent subset-cut bound in external token ID order."""
++    n = len(p)
++    target, draft = norm(p), norm(q)
++    hits = Fraction(0)
++    output = [Fraction(0)] * n
++    pairs = {}
++    for i, j in permutations(range(n), 2):
++        law = conditional(p, q, (i, j))
++        mass = draft[i] * draft[j] / (1 - draft[i])
++        pairs[i, j] = mass
++        hits += mass * (law[i] + law[j])
++        for t, prob in enumerate(law):
++            output[t] += mass * prob
++    assert tuple(output) == target
++    loss = Fraction(0)
++    for mask in range(1 << n):
++        tokens = {t for t in range(n) if mask & (1 << t)}
++        forced = sum(m for (i, j), m in pairs.items() if i in tokens and j in tokens)
++        loss = max(loss, forced - sum(target[t] for t in tokens))
++    assert hits == 1 - loss
++
++
++def sample_ss(env, tree, rng):
++    """Run the published Plan.select on each accepted path and count the final draw."""
++    prefix = ()
++    while prefix in tree:
++        p, q = env.pq(prefix)
++        kids = tree[prefix]
++        plan, _ = _plan(tuple(p.tolist()), tuple(q.tolist()), len(kids))
++        token = plan.select(kids, rng)
++        if token not in kids:
++            return len(prefix) + 1
++        prefix += (token,)
++    return len(prefix) + 1
++
++
++def simulate(env, draws, base_seed):
++    """Same sampled trees, separate verifier randomness, joint histogram of lengths."""
++    trees, weights = zip(*h.trees(env, 2, 2, 2), strict=True)
++    proposals, rr, hsd, ss = (random.Random(base_seed + i) for i in range(4))
++
++    def draw(law, rng):
++        return len(rng.choices(list(law), weights=list(law.values()))[0])
++
++    counts = Counter()
++    for tree in proposals.choices(trees, weights=weights, k=draws):
++        a = draw(h.rrsw_tree(env, tree), rr)
++        b = draw(h.hsd_tree_wor(env, tree), hsd)
++        c = sample_ss(env, tree, ss)
++        counts[a, b, c] += 1
++    return [[*k, v] for k, v in sorted(counts.items())]
++
++
++def case(v, alpha, mix, seed):
++    env = h.Env(v, seed, alpha, alpha, 0.0, mix)
++    for ctx in [()] + [(t,) for t in range(v)]:
++        p, q = env.pq(ctx)
++        check_node(tuple(p.tolist()), tuple(q.tolist()))
++    target = h.target_joint(env, (), 3)
++    result = {"V": v, "alpha": alpha, "mix": mix, "seed": seed}
++    for name, fn in METHODS.items():
++        law = h.step_law(env, (), 2, 2, 2, fn)
++        joint = h.horizon(env, (), 3, 2, 2, 2, fn, True, {})
++        tv = h.tv(joint, target)
++        assert min(law.values()) >= 0 and abs(sum(law.values()) - 1) < 1e-9
++        assert tv < 1e-9, (name, tv)
++        result[name] = {"tokens": float(h.mean_len(law)), "tv": float(tv)}
++    return env, result
++
++
++def benchmark(draws, smoke):
++    rows = []
++    for v in (3, 4):
++        for a, m in ((0.5, 0.0), (1.0, 0.6), (0.3, 0.5)):
++            for seed in range(4):
++                env, row = case(v, a, m, seed)
++                if draws:
++                    row["joint_counts"] = simulate(env, draws, 20261214 + 4 * len(rows))
++                rows.append(row)
++                if smoke:
++                    return rows
++    return rows
++
++
++def summary(rows):
++    result = {}
++    for i, method in enumerate(METHODS):
++        avg = mean(r[method]["tokens"] for r in rows)
++        item = {"mean_tokens": avg, "max_tv": max(r[method]["tv"] for r in rows)}
++        if method != "ss":
++            item["strict_ss_gains"] = sum(
++                r["ss"]["tokens"] > r[method]["tokens"] + 1e-12 for r in rows
++            )
++        if "joint_counts" in rows[0]:
++            hist = [x for r in rows for x in r["joint_counts"]]
++            item["mc_tokens"] = sum(x[i] * x[3] for x in hist) / sum(x[3] for x in hist)
++        result[method] = item
++    return result
++
++
++if __name__ == "__main__":
++    if not __debug__:
++        raise RuntimeError("Run with assertions enabled")
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--smoke", action="store_true", help="Only the first case")
++    parser.add_argument(
++        "--draws", type=int, default=0, help="Paired Monte Carlo trees per case"
++    )
++    args = parser.parse_args()
++    if args.draws < 0:
++        parser.error("draws must be nonnegative")
++    rows = benchmark(args.draws, args.smoke)
++    print(
++        json.dumps(
++            {"draws_per_case": args.draws, "summary": summary(rows), "cases": rows},
++            indent=2,
++        )
++    )
+diff --git a/tree-hsd/verify_sampled_tree_wor.py b/tree-hsd/verify_sampled_tree_wor.py
+index 826e726..76f79cb 100644
+--- a/tree-hsd/verify_sampled_tree_wor.py
++++ b/tree-hsd/verify_sampled_tree_wor.py
+@@ -240,7 +240,13 @@ if __name__ == "__main__":
+     spines = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("spines=")), 0))
+     # extra=e: e more levels where only the first of those paths goes on
+     extra = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("extra=")), 0))
+-    if len(sys.argv) > 1:
++    methods = [("rrsw", rrsw_tree, True), ("hsd_wor", hsd_tree_wor, True),
++               ("topk_target_only", target_only, False)]
++    if "--ss" in sys.argv[1:]:
++        from verify_ss_exact import ss_tree
++
++        methods.append(("ss_one_step", ss_tree, True))
++    if any(arg != "--ss" for arg in sys.argv[1:]):
+         cases.append((3, 3, 2, 2))  # level-2 frontier keeps 2 of 4 nodes
+     if extra:  # the extra levels start right below `depth`, so the two depth-2 cases already reach them
+         cases = cases[:2]
+@@ -249,14 +255,13 @@ if __name__ == "__main__":
+     for V, depth, W, E in cases:
+         L = depth + extra + 1  # the law of every token one step can emit
+         for ap, mix in [(0.5, 0.0), (1.0, 0.6), (0.3, 0.5)]:
+-            worst = {"rrsw": 0.0, "hsd_wor": 0.0, "topk_target_only": 0.0}
++            worst = {name: 0.0 for name, _, _ in methods}
+             lens = dict.fromkeys(worst, 0.0)
+             seeds = range(4)
+             for seed in seeds:
+                 env = Env(V, seed, ap, ap, 0.0, mix)
+                 target = target_joint(env, (), L)
+-                for name, f, sampled in (("rrsw", rrsw_tree, True), ("hsd_wor", hsd_tree_wor, True),
+-                                         ("topk_target_only", target_only, False)):
++                for name, f, sampled in methods:
+                     ex = extra if sampled else 0
+                     worst[name] = max(worst[name], tv(horizon(env, (), L, depth, W, E, f, sampled, {}, spines, ex),
+                                                       target))
+diff --git a/tree-hsd/verify_ss_exact.py b/tree-hsd/verify_ss_exact.py
+new file mode 100644
+index 0000000..9b9904d
+--- /dev/null
++++ b/tree-hsd/verify_ss_exact.py
+@@ -0,0 +1,65 @@
++"""Optional CPU comparator for verify_sampled_tree_wor.py.
++
++This integrates the joint one-step rule in ss_reference.Plan.select over
++its internal randomness. Children must be in successive-sampling order.
++No claim of globally optimal tree traversal. Tiny supports only.
++"""
++
++from fractions import Fraction
++from functools import lru_cache
++
++from ss_reference import Plan, flat
++
++
++@lru_cache(maxsize=512)
++def _plan(p, q, width):
++    plan = Plan(p, q, width)
++    return plan, plan.block_probabilities()
++
++
++@lru_cache(maxsize=4096)
++def conditional(p, q, children):
++    """Exact law of the next token given this ordered draw, in original ID order."""
++    if not children or len(set(children)) != len(children):
++        raise ValueError("Expected distinct sampled siblings")
++    if any(c < 0 or c >= len(q) for c in children):
++        raise ValueError("Invalid draft token")
++    plan, blocks = _plan(p, q, len(children))
++    ids = [plan.inv[c] for c in children]
++    top = max(ids)
++    hit = [Fraction(0)] * plan.n
++    for (start, stop), chance in blocks.items():
++        if start <= top < stop:
++            for i, weight in flat(plan.q, ids, start, stop).items():
++                if weight:
++                    hit[i] += chance * weight * min(1, plan.p[i] / plan.b[i])
++    miss = 1 - sum(hit)
++    if miss:
++        assert miss > 0 and plan.loss > 0
++        assert all(plan.residual[i] == 0 for i in ids)
++        for i, residual in enumerate(plan.residual):
++            hit[i] += miss * residual / plan.loss
++    assert min(hit) >= 0 and sum(hit) == 1
++    return tuple(hit[plan.inv[t]] for t in range(plan.n))
++
++
++def ss_tree(env, tree):
++    """Callback for step_law and horizon. Include the final target token."""
++    out = {}
++
++    def visit(prefix, mass):
++        p, q = env.pq(prefix)
++        kids = tree.get(prefix, ())
++        law = conditional(tuple(p.tolist()), tuple(q.tolist()), kids) if kids else p
++        for token, chance in enumerate(law):
++            if not chance:
++                continue
++            seq = prefix + (token,)
++            weight = mass * float(chance)
++            if token in kids:
++                visit(seq, weight)
++            else:
++                out[seq] = weight
++
++    visit((), 1.0)
++    return out
