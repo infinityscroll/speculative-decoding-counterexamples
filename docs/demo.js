@@ -57,7 +57,7 @@ function result(id, name, hint, law) {
 }
 function render(){
   const k=state[0], p=state.slice(1,5), q=state.slice(5);
-  const {ss,cps}=solve(p,q,k);
+  const {ss,cps,rrs}=solve(p,q,k);
   buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(presets[i].join()===state.join())));
   draftButtons.forEach((el,i)=>el.setAttribute('aria-pressed',String(i+1===k)));
   inputs.forEach((el,i)=>{
@@ -70,6 +70,9 @@ function render(){
   const gapText=gap<0.001?'less than 0.001':String(Number(gap.toFixed(3)));
   $('takeaway').textContent=same?'The two sampling rules tie on these weights.':
     (ss.rate>cps.rate?'Successive sampling':'Conditional Poisson')+' leads by '+gapText+' percentage point'+(gapText==='1'?'':'s')+'.';
+  $('rrs').textContent='With successive drafts, recursive rejection sampling (RRS) hits '+
+    pct(rrs.rate,3)+' versus a best possible '+pct(ss.rate,3)+'.'+
+    (rrs.aboveCps?' It can exceed the conditional Poisson limit because the drafts follow a different rule.':'');
   let law=ss.rate<cps.rate?ss:cps, method=law===ss?'successive sampling':'conditional Poisson sampling';
   if (same && ss.fraction==='1/1') {
     $('explanation').textContent='Both rules can achieve a hit on every draw while preserving the target distribution. Change the target or draft weights to find a separation.';

@@ -45,6 +45,7 @@ input::-webkit-inner-spin-button{appearance:none}
 .track div{height:100%;background:currentColor}
 .desc{color:var(--muted);font-size:14px;margin:0}
 #takeaway{margin-top:23px;border-top:1px solid var(--rule);padding-top:16px;font-weight:600;font-size:16px}
+#rrs{margin-top:7px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .open,details,.story{max-width:775px;margin:29px auto 0}
 .open{font:normal 22px/1.48 Georgia,serif}
 details{padding:16px 0;border-block:1px solid var(--rule)}

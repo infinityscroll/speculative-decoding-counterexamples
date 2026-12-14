@@ -2,9 +2,11 @@
 
 [**Try the four-token calculator**](https://infinityscroll.github.io/speculative-decoding-counterexamples/) · [Open in Colab](https://colab.research.google.com/github/infinityscroll/speculative-decoding-counterexamples/blob/main/verify_drafts.ipynb) · [Reverse the gap](https://infinityscroll.github.io/speculative-decoding-counterexamples/#3,5,5,5,9,5,5,5,1) · [Download the verifier](https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.2.0)
 
-The calculator enumerates both sampling laws using rational arithmetic. Run `python3 -B check_demo.py` with Node.js installed to compare it against an independently implemented maximum flow on 135 inputs under each law.
+The calculator enumerates both sampling laws using rational arithmetic. Run `python3 -B check_demo.py` with Node.js installed to compare it against an independently implemented maximum flow on 136 inputs under each law. The test also checks the recursive rejection sampler’s hit rate and full output distribution by enumerating ordered drafts.
 
 **December 2026 update.** [Hu et al., revision 2](https://arxiv.org/pdf/2502.18779v2#page=11) distinguish successive sampling from conditional Poisson sampling and acknowledge Jitendra Prajapati's report. The counterexamples below concern the original paper.
+
+**What changed in Table 1?** The [original caption](https://arxiv.org/pdf/2502.18779v1#page=8) treated differences as gaps to the upper bound. The [revised caption](https://arxiv.org/pdf/2502.18779v2#page=8) explains that recursive rejection on successive drafts is compared with the optimum for a different proposal law. This affects how to interpret four model pairs across three tasks. For example, the Vicuna-7B translation figures of 36.9% and 36.4% remain the same. The [calculator](https://infinityscroll.github.io/speculative-decoding-counterexamples/) shows how this ordering can arise even in exact arithmetic.
 
 The [new verifier](verifier/README.md) goes from calculating the best possible one-step acceptance rate to choosing an output token. Its [proposed proof](verifier/THEOREM.md) covers any number of distinct successive draws. Exact checks matched maximum flow in 215 small cases. [Whisper and Pythia replays](verifier/REPLAY.md) test the bounded version at vocabulary scale. This is a Codex-developed research prototype awaiting independent review.
 

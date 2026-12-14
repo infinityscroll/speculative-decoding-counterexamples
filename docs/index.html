@@ -40,6 +40,7 @@
 <div class="title"><h2>Best possible hit rate</h2><button id="share" class="link">Copy link</button></div>
 <div id="out" aria-live="polite"></div>
 <div id="takeaway"></div>
+<div id="rrs" aria-live="polite"></div>
 </div>
 </section>
 <div class="open" id="explanation"></div>
@@ -49,6 +50,14 @@
 <table><thead><tr><th>Set</th><th>Successive</th><th>Conditional Poisson</th></tr></thead><tbody id="sets"></tbody></table>
 <p>For each of the 16 subsets H of the vocabulary, subtract the target mass of H from the probability that all drafts fall in H. The largest excess is the unavoidable miss probability. Subtract it from one to obtain the best possible hit rate. This finite calculation evaluates the bound. The <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/blob/main/verifier/THEOREM.md">new verifier</a> addresses how to sample a token that attains it under successive sampling.</p>
 </details>
+<section class="story">
+<p class="label">Reading a published result</p>
+<h2>How can 36.9% beat a 36.4% ceiling?</h2>
+<p>Look at the Vicuna-7B translation result in <a href="https://arxiv.org/pdf/2502.18779v1#page=8">Table 1 of the original paper</a>. Recursive rejection sampling reached 36.9% and the displayed optimum was 36.4%. The figures are rounded estimates with uncertainty. Their ordering alone proves nothing.</p>
+<p>The <a href="https://arxiv.org/pdf/2502.18779v2#page=8">revised table</a> keeps those numbers and explains which drafts each one uses. The 36.9% result uses successive sampling. The 36.4% optimum belongs to conditional Poisson sampling. The same distinction applies to all four model pairs across three tasks.</p>
+<p>The calculator’s <strong>Original example</strong> isolates the issue with exact numbers. Recursive rejection hits 95.5% under successive sampling, where the optimum is 100%. The 95% ceiling applies to the other rule. No measurement noise is involved in this four-token example.</p>
+<a href="https://arxiv.org/pdf/2502.18779v2#page=11">Read the authors’ acknowledgment of Jitendra Prajapati’s report ↗</a>
+</section>
 <section class="story">
 <p class="label">From four tokens to 50,173</p>
 <h2>Does it matter for speech?</h2>
@@ -73,11 +82,11 @@
 <section class="story">
 <p class="label">Background</p>
 <h2>From a correction to a verifier</h2>
-<p>The <a href="https://arxiv.org/pdf/2502.18779v2#page=11">revised paper by Hu et al.</a> credits Jitendra Prajapati for identifying the confusion between the two sampling laws and providing a counterexample. That credit concerns the original observation.</p>
+<p>Hu et al. credit Jitendra Prajapati for the sampling distinction and exact counterexample. The follow-up research is separate from their acknowledgment.</p>
 <p>Prajapati commissioned this follow-up. Codex developed the proposed algorithm, proof, implementations and interactive example. The verifier matched maximum flow on 215 small test cases. The general proof awaits independent review.</p>
 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.2.0">Download the verifier and six model checks ↗</a>
 </section>
 </main>
-<footer>14 December 2026 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/issues/new">Report a discrepancy ↗</a></footer>
+<footer>14 December 2026 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/issues/new">Share a reproduction ↗</a></footer>
 </body>
 </html>
