@@ -4,7 +4,10 @@
 
 The [new verifier](verifier/README.md) goes from calculating the best possible one-step acceptance rate to choosing an output token. Its [proposed proof](verifier/THEOREM.md) covers any number of distinct successive draws. Exact checks matched maximum flow in 215 small cases. [Whisper and Pythia replays](verifier/REPLAY.md) test the bounded version at vocabulary scale. This is a Codex-developed research prototype awaiting independent review.
 
+**Why the distinction matters in speech.** On [one retrospectively selected Whisper prediction](whisper/README.md), every valid coupling under successive sampling hits a proposal with probability above 97.48%. Under conditional Poisson sampling even the best coupling falls below 92.01%. The gap exceeds **5.48 percentage points** on that input. The standalone integer check uses the original float32 scores and the Python standard library.
+
 ~~~sh
+python3 -ISB whisper/verify.py
 python3 -B verifier/demo.py
 sh verifier/check.sh
 ~~~

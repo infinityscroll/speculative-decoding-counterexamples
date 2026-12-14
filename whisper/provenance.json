@@ -1,0 +1,62 @@
+{
+  "source": "LibriSpeech test-clean, original unmodified audio, manifest rank 1 per speaker",
+  "target_path": "Greedy small.en, first up to six non-EOS positions. Same audio features and same preceding target tokens for both decoders.",
+  "prefix": [
+    50257,
+    50362
+  ],
+  "suppress": "CT2 default and all IDs > 50256. Suppress blank on step 0 only. Convert float32 negative sentinel to -inf.",
+  "packages": {
+    "ctranslate2": "4.9.1",
+    "faster-whisper": "1.2.1",
+    "numpy": "2.5.5",
+    "tokenizers": "0.22.2",
+    "av": "17.1.0"
+  },
+  "models": {
+    "q": {
+      "path": "faster-downstream/.external/tiny.en",
+      "sha256": {
+        "model.bin": "ff8417bb34555fa6c9aafcc34ccba43a64aab18ccccb51d341a86a12569a9a65",
+        "vocabulary.json": "4dadfee7c4a871665f65c06037f5f5ec893fb2d7f5eb4cf11063618e31dbe11a",
+        "config.json": "045f0710121846386cc5b2fee964dcf817a517319e498a09da23e6ccd6131ec7",
+        "tokenizer.json": "5eb60cec1e77aeeb6869a2bb5a8e01a84c3fe5d072d75369343021fe6f5310d0",
+        "preprocessor_config.json": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+      }
+    },
+    "p": {
+      "path": "whisper-scale-dec14/small.en",
+      "sha256": {
+        "model.bin": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+        "config.json": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+        "tokenizer.json": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+        "vocabulary.txt": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+      }
+    }
+  },
+  "selected_row": {
+    "speaker": "4992",
+    "id": "4992-41797-0004",
+    "sha256_flac": "ad0017b6a3cd97d001bd35f48366d732908c46df0c38703dede494ce18ce75cc",
+    "step": 2,
+    "prefix": [
+      50257,
+      50362,
+      314,
+      1509
+    ],
+    "target_top": 391,
+    "draft_top": 391,
+    "finite": 50173
+  },
+  "index": 128,
+  "full_dataset_shape": [
+    240,
+    51864
+  ],
+  "full_dataset_array_sha256": {
+    "q_logits": "09b4d180f1af805a5293806887c962db62b797bb8f1fb3895894c3cf14a12b28",
+    "p_logits": "80827261a4b60eb3b072ceef51483e5b28da3f3f7ead88e6364d2f4955c4a68d"
+  },
+  "witness_sha256": "538761867833ea2ec92e49da75d255f7dc0fa188275529cd21f7b5d7bd87a3cc"
+}
