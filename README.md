@@ -1,5 +1,9 @@
 # Verifying multiple drafts without replacement
 
+[**Try the four-token calculator**](https://infinityscroll.github.io/speculative-decoding-counterexamples/) · [Reverse the gap](https://infinityscroll.github.io/speculative-decoding-counterexamples/#3,5,5,5,9,5,5,5,1) · [Download the verifier](https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.1.0)
+
+The calculator enumerates both sampling laws using rational arithmetic. Run `python3 -B check_demo.py` with Node.js installed to compare it against an independently implemented maximum flow on 135 inputs under each law.
+
 **December 2026 update.** [Hu et al., revision 2](https://arxiv.org/pdf/2502.18779v2#page=11) distinguish successive sampling from conditional Poisson sampling and acknowledge Jitendra Prajapati's report. The counterexamples below concern the original paper.
 
 The [new verifier](verifier/README.md) goes from calculating the best possible one-step acceptance rate to choosing an output token. Its [proposed proof](verifier/THEOREM.md) covers any number of distinct successive draws. Exact checks matched maximum flow in 215 small cases. [Whisper and Pythia replays](verifier/REPLAY.md) test the bounded version at vocabulary scale. This is a Codex-developed research prototype awaiting independent review.
