@@ -1,0 +1,28 @@
+{
+  "source": "https://huggingface.co/datasets/Salesforce/wikitext",
+  "text_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "page": {
+    "url": "https://datasets-server.huggingface.co/rows?dataset=Salesforce%2Fwikitext&config=wikitext-2-raw-v1&split=test&offset=300&length=100",
+    "sha256": "168ceca51c82b79101e3254481d2a529e51852216b40c8b861a7b352d86a7ab3"
+  },
+  "models": {
+    "q": {
+      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/",
+      "sha256": {
+        "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+        "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+        "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+      },
+      "tokenizer_vocab": 50277
+    },
+    "p": {
+      "url": "https://huggingface.co/EleutherAI/pythia-31m/resolve/e556ace21b489575e94e9d50b6dad2fcc7419679/",
+      "sha256": {
+        "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+        "config.json": "ce09b4fa1e222251cda8f5cf0c279b6e45ceb28979ffa1465bd081d045ca3b4b",
+        "model.safetensors": "02ddadd516061264cd44b47c84ae49c6641f869e6d3f06c7d0e4855f31e34059"
+      },
+      "tokenizer_vocab": 50277
+    }
+  }
+}

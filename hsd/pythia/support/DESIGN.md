@@ -1,0 +1,3 @@
+# Follow-up on draft-only support
+
+This follow-up was designed after inspecting the shared-support results. Reuse all 43 rows from the initial evaluation, unchanged. At every history choose the five most likely valid tokenizer IDs under the draft model alone. Renormalize the draft there. Preserve target probabilities over every valid tokenizer ID (50,277 including special tokens). Collapse all other target IDs into a single undraftable symbol at each node. Verify the law until the first emission outside the draft support. Treat that symbol as absorbing for the three-token comparison. Retain the same K=2 depth=2 shape and all three verifiers. The SS selector must be adapted to allow zero draft weights.

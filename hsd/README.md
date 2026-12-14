@@ -4,7 +4,16 @@ The [Hierarchical Speculative Decoding project](https://github.com/ZhouYuxuanYX/
 
 **Result.** On the 24 default cases the proposed verifier emitted 4.78% more tokens per step than tree HSD. Across 96 additional cases the advantage averaged 2.91%, with two losses on deeper trees. This comparison measures the number of emitted tokens on very small synthetic inputs. It leaves model throughput open.
 
-## Reproduce without editing your checkout
+## Comparisons on model outputs
+
+| Input | Comparison against tree HSD | Check |
+|---|---|---|
+| Whisper tiny.en → small.en, 33 speakers | 1.23% more emitted tokens per step, 95% speaker-bootstrap interval 0.66% to 1.91% | [Regenerate 2,080 sampled trees and compare all three methods](speech/) |
+| Pythia-14M → 31M, 43 prompts | 1.06% more emitted tokens per step with draft-only candidate selection, including 10 losses | [Verify both settings with exact arithmetic](pythia/) |
+
+These are comparisons of single tree steps on fixed histories. The tests do not measure inference speed or output quality. For Whisper the estimates include sampling error. For Pythia the draft is restricted to five tokens and the target retains its full mass.
+
+## Reproduce the synthetic test without editing your checkout
 
 With Python 3.10+, NumPy and Git, run these commands from this directory. The first runs 24 cases. The second also runs the paired simulations and 96 alternate shapes and seeds.
 
