@@ -1,0 +1,9 @@
+{
+  "maximum_branches": 64,
+  "branches": 1738,
+  "endpoint_probabilities": 13616,
+  "total_cap_below": 308,
+  "total_cap_equal": 264,
+  "total_cap_above": 343,
+  "cases": 915
+}

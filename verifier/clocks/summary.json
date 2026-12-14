@@ -1,0 +1,39 @@
+{
+  "all_partitions": {
+    "cases": 2895,
+    "tuples": 49071,
+    "prefixes": 10935,
+    "clocks": 3895,
+    "pair_checks": 17472,
+    "strict_pairs": 1685,
+    "biased_first": 571
+  },
+  "random": {
+    "cases": 56,
+    "tuples": 6537,
+    "prefixes": 583,
+    "clocks": 5448,
+    "pair_checks": 966,
+    "strict_pairs": 317,
+    "biased_first": 24
+  },
+  "stress": {
+    "cases": 25,
+    "tuples": 4558,
+    "prefixes": 97,
+    "clocks": 5300,
+    "pair_checks": 824,
+    "strict_pairs": 318,
+    "biased_first": 20
+  },
+  "total": {
+    "cases": 2976,
+    "tuples": 60166,
+    "prefixes": 11615,
+    "clocks": 14643,
+    "pair_checks": 19262,
+    "strict_pairs": 2320,
+    "biased_first": 615
+  },
+  "zero_mass_or_invalid_rejected": 5
+}

@@ -1,0 +1,237 @@
+{
+  "format": "One npz per context, keys p and q, little-endian binary64 target and draft masses in original vocabulary order. No top-k or vocabulary pruning.",
+  "generation": {
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "temperature": 0.7,
+    "input": "binary32 logits, including -inf speech masks",
+    "formula": "x = np.asarray(row, dtype=float); z = np.exp((x-x.max(-1,keepdims=True))/.7); return z/z.sum(-1,keepdims=True)"
+  },
+  "datasets": {
+    "heldout": {
+      "archive_sha256": "43fee5b16652fe8b76147ea2b336d103b15ef33a3b3a57b59be5157c44b16fbb",
+      "model_runtime": {
+        "ctranslate2": "4.9.1",
+        "faster-whisper": "1.2.1",
+        "numpy": "2.5.5",
+        "tokenizers": "0.22.2",
+        "av": "17.1.0"
+      },
+      "source": "LibriSpeech test-other",
+      "url": "https://www.openslr.org/12/",
+      "context": "Whisper English, same original audio and greedy small.en history, no timestamps, suppress non-text IDs above 50256, suppress blank on first step. Preserve masked entries as zero.",
+      "models": {
+        "q": {
+          "name": "Whisper tiny.en",
+          "weights_sha256": "ff8417bb34555fa6c9aafcc34ccba43a64aab18ccccb51d341a86a12569a9a65"
+        },
+        "p": {
+          "name": "Whisper small.en",
+          "weights_sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a"
+        }
+      }
+    },
+    "text": {
+      "archive_sha256": "0770ddaff3db154dea312217c582a4cb6405caf5e7cf4d7b85e8e50c5e6a6418",
+      "model_runtime": {
+        "numpy": "2.3.3",
+        "torch": "2.9.0",
+        "transformers": "4.57.1",
+        "safetensors": "0.6.2",
+        "tokenizers": "0.22.1"
+      },
+      "source": "Salesforce/wikitext, wikitext-2-raw-v1 test",
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "context": "First 32 tokens in the indicated raw row, no BOS. Full 50304-row model head including padding.",
+      "models": {
+        "q": {
+          "reference": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/",
+          "weights_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+        },
+        "p": {
+          "reference": "https://huggingface.co/EleutherAI/pythia-31m/resolve/e556ace21b489575e94e9d50b6dad2fcc7419679/",
+          "weights_sha256": "02ddadd516061264cd44b47c84ae49c6641f869e6d3f06c7d0e4855f31e34059"
+        }
+      }
+    },
+    "paired_speech": {
+      "archive_sha256": "7fb9f5548f4c3663a78c04aebfec18809d3a654c56d84f2e6d4db66de2b93af0",
+      "model_runtime": {
+        "ctranslate2": "4.9.1",
+        "faster-whisper": "1.2.1",
+        "numpy": "2.5.5",
+        "tokenizers": "0.22.2",
+        "av": "17.1.0"
+      },
+      "source": "LibriSpeech test-clean",
+      "url": "https://www.openslr.org/12/",
+      "context": "Whisper English, same original audio and greedy small.en history, no timestamps, suppress non-text IDs above 50256, suppress blank on first step. Preserve masked entries as zero.",
+      "models": {
+        "q": {
+          "name": "Whisper tiny.en",
+          "weights_sha256": "ff8417bb34555fa6c9aafcc34ccba43a64aab18ccccb51d341a86a12569a9a65"
+        },
+        "p": {
+          "name": "Whisper small.en",
+          "weights_sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a"
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "heldout-0": {
+      "source": "heldout",
+      "index": 0,
+      "context": {
+        "utterance": "1688-142285-0075",
+        "flac_sha256": "51d9d2497dc9ab71f33dfbd98cfd44419986926f08c4cb5d1c051374ca94a636",
+        "step": 0
+      },
+      "filename": "heldout-0.npz",
+      "sha256": "58f292170a8fe8276a0da719f759575b1a98d1348152dc7edfc80cfbaf617c0d",
+      "size": 51864,
+      "support": 50171
+    },
+    "heldout-108": {
+      "source": "heldout",
+      "index": 108,
+      "context": {
+        "utterance": "5442-32873-0013",
+        "flac_sha256": "7cedd676cbc3d15db2764ae3ac9f1f2ba0de45320dba731df7f1c64dbe791c83",
+        "step": 0
+      },
+      "filename": "heldout-108.npz",
+      "sha256": "028e1ae47f3f56db4485d849c2e0a5d33d01573177284a12136bd38dce9a89ea",
+      "size": 51864,
+      "support": 50171
+    },
+    "text-0": {
+      "source": "text",
+      "index": 0,
+      "context": {
+        "raw_dataset_row": 3,
+        "row_sha256": "a4cca4687094f729d137d7e6377f5fc847055357babe03e5e416ed7a5abfb5c6"
+      },
+      "filename": "text-0.npz",
+      "sha256": "e2594c951cda1887c550365668f727abbbea71325a6340e80fadd3c3f7592408",
+      "size": 50304,
+      "support": 50304
+    },
+    "text-50": {
+      "source": "text",
+      "index": 50,
+      "context": {
+        "raw_dataset_row": 121,
+        "row_sha256": "8ad746052c3d5bb67785634b393ad13202129be83c489b6955d78ef866e5b79c"
+      },
+      "filename": "text-50.npz",
+      "sha256": "b073bedae22dadcf09fa1ef185f671fa383334dfc91c84629a52716a39da7fa6",
+      "size": 50304,
+      "support": 50304
+    },
+    "paired_speech-128": {
+      "source": "paired_speech",
+      "index": 128,
+      "context": {
+        "utterance": "4992-41797-0004",
+        "flac_sha256": "ad0017b6a3cd97d001bd35f48366d732908c46df0c38703dede494ce18ce75cc",
+        "step": 2
+      },
+      "filename": "paired_speech-128.npz",
+      "sha256": "c16ee77a864b79b916c32249884eba57c584cf165d81dd9018bc8e064a3a4ac4",
+      "size": 51864,
+      "support": 50173
+    }
+  },
+  "runs": [
+    {
+      "fixture": "heldout-0",
+      "k": 3,
+      "bits": 32,
+      "lower": "120276065111719303939706780631295144411824661622487991169777900907/120356904764065347333250275545806321959151486847078890604500877312",
+      "gap": "599533876478532396401253467/6076470837873901161842950425446187008",
+      "proposal": [
+        3966,
+        314,
+        775
+      ],
+      "output": 314
+    },
+    {
+      "fixture": "heldout-108",
+      "k": 3,
+      "bits": 32,
+      "lower": "2565219385713334123393028526272798672652631052246560512349493099/2632807291713929781595495561097568515009593297011950285788020736",
+      "gap": "83745677097899512653937849/1063382396627932546011448754133008384",
+      "proposal": [
+        2399,
+        465,
+        339
+      ],
+      "output": 339
+    },
+    {
+      "fixture": "text-0",
+      "k": 3,
+      "bits": 32,
+      "lower": "25357568178263811608146062618993014933767714959736339130523080607233628525738223/26349133195335944730081215737090560549896277557148027855405154072854782577475584",
+      "gap": "24002219956068782720853927739548417/356811923176489877890149098988976618260660224",
+      "proposal": [
+        2070,
+        380,
+        754
+      ],
+      "output": 2070
+    },
+    {
+      "fixture": "text-50",
+      "k": 3,
+      "bits": 32,
+      "lower": "186557007373726974698078166709875578772911412509275114948207792959398367989270729/223192657654610406680967204156231715760804907847535957658325188381293126619234304",
+      "gap": "1650540772859154432554391443872074861/22835963083295356196453376143438981333782626304",
+      "proposal": [
+        806,
+        2715,
+        4498
+      ],
+      "output": 4498
+    },
+    {
+      "fixture": "paired_speech-128",
+      "k": 3,
+      "bits": 32,
+      "lower": "105787763006669581626253443902254527485335166131639656770977565614769/107839786668602548945090200319183883025704930668302557499805220732928",
+      "gap": "31266570923149987168310015449/453709822561251259672782264837418778624",
+      "proposal": [
+        391,
+        321,
+        272
+      ],
+      "output": 391
+    },
+    {
+      "fixture": "paired_speech-128",
+      "k": 4,
+      "bits": 18,
+      "lower": "6576428284056421803866546370074438541360190311181300248037312823/6582018229284823544011853046825188172955623209735263519275220992",
+      "gap": "85590838236971105376617547533/83076749736557237488912768219742208",
+      "proposal": [
+        391,
+        321,
+        1328,
+        24181
+      ],
+      "output": 391
+    }
+  ],
+  "seeds": {
+    "3": 2026121401,
+    "4": 554
+  },
+  "selection": "Five examples from previous diagnostic runs. The test-clean position was selected retrospectively for its large discrepancy between two proposal laws and is also used for four draws. No prevalence claim.",
+  "records_sha256": {
+    "field.json": "f3b795c024a5fe0314dd58b8cb67d10426070f46525499d5e9ea12896ed62226",
+    "larger.json": "846e460818498ca4080c1052b3b7dc94eccf7f1f32e83a4e30b4b61d122201b5"
+  }
+}

@@ -1,0 +1,3054 @@
+{
+  "summary": {
+    "cases": 304,
+    "increment_comparisons": 2160,
+    "secondary_ordered_checks": 59,
+    "exponential_endpoint_checks": 980,
+    "invalid_rejected": 8,
+    "largest_grid": 1072,
+    "max_fraction_of_budget": 0.5,
+    "grid_sha256": "cc091bc3feb80e6d037eeb6c10a50deb419aae941eb6ee89cb6368cd36ce5a37"
+  },
+  "records": [
+    {
+      "case": "equal",
+      "n": 1,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 1,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 1,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 1,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 2,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 2,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 2,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 17,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 2,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 2,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 2,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 7,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 2,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 23,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 2,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 2,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 3,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 2,
+      "nodes": 0,
+      "unclaimed": "1/4",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "equal",
+      "n": 3,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 17,
+      "nodes": 0,
+      "unclaimed": "1/65536",
+      "fraction_of_budget": 0.5
+    },
+    {
+      "case": "equal",
+      "n": 3,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 22,
+      "nodes": 25,
+      "unclaimed": "131135/4194304",
+      "fraction_of_budget": 0.0312650203704834
+    },
+    {
+      "case": "equal",
+      "n": 3,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 38,
+      "nodes": 84,
+      "unclaimed": "131099/137438953472",
+      "fraction_of_budget": 0.03125643730163574
+    },
+    {
+      "case": "equal",
+      "n": 3,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 3,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 3,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 7,
+      "nodes": 0,
+      "unclaimed": "1/128",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "positive",
+      "n": 3,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 23,
+      "nodes": 0,
+      "unclaimed": "1/8388608",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "positive",
+      "n": 3,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 27,
+      "nodes": 35,
+      "unclaimed": "65561/67108864",
+      "fraction_of_budget": 0.03126192092895508
+    },
+    {
+      "case": "positive",
+      "n": 3,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 45,
+      "nodes": 135,
+      "unclaimed": "524355/35184372088832",
+      "fraction_of_budget": 0.03125399351119995
+    },
+    {
+      "case": "positive",
+      "n": 3,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 3,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 3,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 18,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 22,
+      "nodes": 25,
+      "unclaimed": "131151/4194304",
+      "fraction_of_budget": 0.03126883506774902
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 39,
+      "nodes": 84,
+      "unclaimed": "131091/137438953472",
+      "fraction_of_budget": 0.03125452995300293
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 26,
+      "unclaimed": "131093/4194304",
+      "fraction_of_budget": 0.03125500679016113
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 39,
+      "nodes": 85,
+      "unclaimed": "524345/549755813888",
+      "fraction_of_budget": 0.0312533974647522
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 4,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 4,
+      "k": 4,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 8,
+      "nodes": 0,
+      "unclaimed": "1/128",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 24,
+      "nodes": 0,
+      "unclaimed": "3/16777216",
+      "fraction_of_budget": 0.375
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 28,
+      "nodes": 35,
+      "unclaimed": "65553/67108864",
+      "fraction_of_budget": 0.03125810623168945
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 46,
+      "nodes": 135,
+      "unclaimed": "524331/35184372088832",
+      "fraction_of_budget": 0.03125256299972534
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 28,
+      "nodes": 36,
+      "unclaimed": "262195/268435456",
+      "fraction_of_budget": 0.03125607967376709
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 46,
+      "nodes": 136,
+      "unclaimed": "524319/35184372088832",
+      "fraction_of_budget": 0.03125184774398804
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 4,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 4,
+      "k": 4,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 3,
+      "nodes": 0,
+      "unclaimed": "3/8",
+      "fraction_of_budget": 0.375
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 18,
+      "nodes": 0,
+      "unclaimed": "1/65536",
+      "fraction_of_budget": 0.5
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 22,
+      "nodes": 25,
+      "unclaimed": "65581/2097152",
+      "fraction_of_budget": 0.03127145767211914
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 39,
+      "nodes": 84,
+      "unclaimed": "524383/549755813888",
+      "fraction_of_budget": 0.03125566244125366
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 26,
+      "unclaimed": "32775/1048576",
+      "fraction_of_budget": 0.031256675720214844
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 85,
+      "unclaimed": "1048653/1099511627776",
+      "fraction_of_budget": 0.03125229477882385
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 4,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 27,
+      "unclaimed": "131083/4194304",
+      "fraction_of_budget": 0.03125262260437012
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 4,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 113,
+      "unclaimed": "2097213/2199023255552",
+      "fraction_of_budget": 0.031250908970832825
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 5,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 5,
+      "k": 5,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 8,
+      "nodes": 0,
+      "unclaimed": "1/128",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 24,
+      "nodes": 0,
+      "unclaimed": "1/16777216",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 28,
+      "nodes": 35,
+      "unclaimed": "32779/33554432",
+      "fraction_of_budget": 0.03126049041748047
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 46,
+      "nodes": 135,
+      "unclaimed": "524341/35184372088832",
+      "fraction_of_budget": 0.031253159046173096
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 36,
+      "unclaimed": "131089/134217728",
+      "fraction_of_budget": 0.03125405311584473
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 46,
+      "nodes": 136,
+      "unclaimed": "65541/4398046511104",
+      "fraction_of_budget": 0.031252384185791016
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 4,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 37,
+      "unclaimed": "32771/33554432",
+      "fraction_of_budget": 0.03125286102294922
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 4,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 137,
+      "unclaimed": "2097215/140737488355328",
+      "fraction_of_budget": 0.03125093877315521
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 5,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 5,
+      "k": 5,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 3,
+      "nodes": 0,
+      "unclaimed": "1/4",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 18,
+      "nodes": 0,
+      "unclaimed": "1/65536",
+      "fraction_of_budget": 0.5
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 25,
+      "unclaimed": "131135/4194304",
+      "fraction_of_budget": 0.0312650203704834
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 39,
+      "nodes": 84,
+      "unclaimed": "524413/549755813888",
+      "fraction_of_budget": 0.031257450580596924
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 26,
+      "unclaimed": "131107/4194304",
+      "fraction_of_budget": 0.031258344650268555
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 85,
+      "unclaimed": "32771/34359738368",
+      "fraction_of_budget": 0.03125286102294922
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 4,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 27,
+      "unclaimed": "262173/8388608",
+      "fraction_of_budget": 0.03125345706939697
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 4,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 113,
+      "unclaimed": "1048617/1099511627776",
+      "fraction_of_budget": 0.031251221895217896
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 5,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 28,
+      "unclaimed": "524333/16777216",
+      "fraction_of_budget": 0.03125268220901489
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 5,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 114,
+      "unclaimed": "1048607/1099511627776",
+      "fraction_of_budget": 0.03125092387199402
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 6,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 6,
+      "k": 6,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 8,
+      "nodes": 0,
+      "unclaimed": "1/128",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 24,
+      "nodes": 0,
+      "unclaimed": "3/16777216",
+      "fraction_of_budget": 0.375
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 28,
+      "nodes": 35,
+      "unclaimed": "32781/33554432",
+      "fraction_of_budget": 0.03126239776611328
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 46,
+      "nodes": 135,
+      "unclaimed": "1048705/70368744177664",
+      "fraction_of_budget": 0.03125384449958801
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 36,
+      "unclaimed": "131093/134217728",
+      "fraction_of_budget": 0.03125500679016113
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 136,
+      "unclaimed": "1048627/70368744177664",
+      "fraction_of_budget": 0.03125151991844177
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 4,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 37,
+      "unclaimed": "8193/8388608",
+      "fraction_of_budget": 0.031253814697265625
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 4,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 137,
+      "unclaimed": "1048617/70368744177664",
+      "fraction_of_budget": 0.031251221895217896
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 5,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 40,
+      "unclaimed": "1048627/1073741824",
+      "fraction_of_budget": 0.03125151991844177
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 5,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 142,
+      "unclaimed": "2097185/140737488355328",
+      "fraction_of_budget": 0.0312504917383194
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 6,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 6,
+      "k": 6,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 3,
+      "nodes": 0,
+      "unclaimed": "1/8",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 18,
+      "nodes": 0,
+      "unclaimed": "1/262144",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 25,
+      "unclaimed": "262275/8388608",
+      "fraction_of_budget": 0.03126561641693115
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 84,
+      "unclaimed": "1048717/1099511627776",
+      "fraction_of_budget": 0.031254202127456665
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 26,
+      "unclaimed": "16387/524288",
+      "fraction_of_budget": 0.03125572204589844
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 85,
+      "unclaimed": "1048691/1099511627776",
+      "fraction_of_budget": 0.031253427267074585
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 4,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 27,
+      "unclaimed": "524361/16777216",
+      "fraction_of_budget": 0.031254351139068604
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 4,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 113,
+      "unclaimed": "1048625/1099511627776",
+      "fraction_of_budget": 0.031251460313797
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 5,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 28,
+      "unclaimed": "262173/8388608",
+      "fraction_of_budget": 0.03125345706939697
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 5,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 114,
+      "unclaimed": "2097235/2199023255552",
+      "fraction_of_budget": 0.03125123679637909
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 6,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 29,
+      "unclaimed": "262157/8388608",
+      "fraction_of_budget": 0.03125154972076416
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 6,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 115,
+      "unclaimed": "1048593/1099511627776",
+      "fraction_of_budget": 0.03125050663948059
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 7,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 7,
+      "k": 7,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 8,
+      "nodes": 0,
+      "unclaimed": "3/256",
+      "fraction_of_budget": 0.375
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 24,
+      "nodes": 0,
+      "unclaimed": "1/4194304",
+      "fraction_of_budget": 0.5
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 28,
+      "nodes": 35,
+      "unclaimed": "32783/33554432",
+      "fraction_of_budget": 0.031264305114746094
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 46,
+      "nodes": 135,
+      "unclaimed": "524363/35184372088832",
+      "fraction_of_budget": 0.031254470348358154
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 36,
+      "unclaimed": "131097/134217728",
+      "fraction_of_budget": 0.03125596046447754
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 136,
+      "unclaimed": "1048637/70368744177664",
+      "fraction_of_budget": 0.03125181794166565
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 4,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 37,
+      "unclaimed": "131081/134217728",
+      "fraction_of_budget": 0.031252145767211914
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 4,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 137,
+      "unclaimed": "262157/17592186044416",
+      "fraction_of_budget": 0.03125154972076416
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 5,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 40,
+      "unclaimed": "1048641/1073741824",
+      "fraction_of_budget": 0.0312519371509552
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 5,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 142,
+      "unclaimed": "524299/35184372088832",
+      "fraction_of_budget": 0.03125065565109253
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 6,
+      "bits": 5,
+      "denominator_bits": 31,
+      "nodes": 58,
+      "unclaimed": "2097215/2147483648",
+      "fraction_of_budget": 0.03125093877315521
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 6,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 143,
+      "unclaimed": "2097189/140737488355328",
+      "fraction_of_budget": 0.03125055134296417
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 7,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 7,
+      "k": 7,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 4,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 19,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 25,
+      "unclaimed": "32787/1048576",
+      "fraction_of_budget": 0.03126811981201172
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 84,
+      "unclaimed": "1048743/1099511627776",
+      "fraction_of_budget": 0.031254976987838745
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 26,
+      "unclaimed": "524389/16777216",
+      "fraction_of_budget": 0.031256020069122314
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 85,
+      "unclaimed": "1048709/1099511627776",
+      "fraction_of_budget": 0.031253963708877563
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 4,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 27,
+      "unclaimed": "262193/8388608",
+      "fraction_of_budget": 0.03125584125518799
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 4,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 113,
+      "unclaimed": "2097269/2199023255552",
+      "fraction_of_budget": 0.03125174343585968
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 5,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 28,
+      "unclaimed": "1048663/33554432",
+      "fraction_of_budget": 0.03125259280204773
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 5,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 114,
+      "unclaimed": "4194401/4398046511104",
+      "fraction_of_budget": 0.0312507227063179
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 6,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 29,
+      "unclaimed": "524319/16777216",
+      "fraction_of_budget": 0.03125184774398804
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 6,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 115,
+      "unclaimed": "4194393/4398046511104",
+      "fraction_of_budget": 0.031250663101673126
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 7,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 30,
+      "unclaimed": "524317/16777216",
+      "fraction_of_budget": 0.031251728534698486
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 7,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 116,
+      "unclaimed": "4194375/4398046511104",
+      "fraction_of_budget": 0.03125052899122238
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 8,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 8,
+      "k": 8,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 9,
+      "nodes": 0,
+      "unclaimed": "1/128",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 25,
+      "nodes": 0,
+      "unclaimed": "1/8388608",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 35,
+      "unclaimed": "524425/536870912",
+      "fraction_of_budget": 0.03125816583633423
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 135,
+      "unclaimed": "2097327/140737488355328",
+      "fraction_of_budget": 0.03125260770320892
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 36,
+      "unclaimed": "262205/268435456",
+      "fraction_of_budget": 0.0312572717666626
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 136,
+      "unclaimed": "2097295/140737488355328",
+      "fraction_of_budget": 0.03125213086605072
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 4,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 37,
+      "unclaimed": "1048687/1073741824",
+      "fraction_of_budget": 0.031253308057785034
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 4,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 137,
+      "unclaimed": "2097213/140737488355328",
+      "fraction_of_budget": 0.031250908970832825
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 5,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 40,
+      "unclaimed": "131081/134217728",
+      "fraction_of_budget": 0.031252145767211914
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 5,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 142,
+      "unclaimed": "4194409/281474976710656",
+      "fraction_of_budget": 0.03125078231096268
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 6,
+      "bits": 5,
+      "denominator_bits": 31,
+      "nodes": 58,
+      "unclaimed": "1048615/1073741824",
+      "fraction_of_budget": 0.03125116229057312
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 6,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 143,
+      "unclaimed": "4194395/281474976710656",
+      "fraction_of_budget": 0.03125067800283432
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 7,
+      "bits": 5,
+      "denominator_bits": 31,
+      "nodes": 59,
+      "unclaimed": "2097217/2147483648",
+      "fraction_of_budget": 0.0312509685754776
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 7,
+      "bits": 21,
+      "denominator_bits": 49,
+      "nodes": 178,
+      "unclaimed": "524293/35184372088832",
+      "fraction_of_budget": 0.03125029802322388
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 8,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 8,
+      "k": 8,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 4,
+      "nodes": 0,
+      "unclaimed": "7/16",
+      "fraction_of_budget": 0.4375
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 19,
+      "nodes": 0,
+      "unclaimed": "1/262144",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 25,
+      "unclaimed": "131153/4194304",
+      "fraction_of_budget": 0.03126931190490723
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 84,
+      "unclaimed": "1048753/1099511627776",
+      "fraction_of_budget": 0.03125527501106262
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 26,
+      "unclaimed": "524409/16777216",
+      "fraction_of_budget": 0.03125721216201782
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 85,
+      "unclaimed": "2097315/2199023255552",
+      "fraction_of_budget": 0.0312524288892746
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 4,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 27,
+      "unclaimed": "524391/16777216",
+      "fraction_of_budget": 0.031256139278411865
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 4,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 113,
+      "unclaimed": "262161/274877906944",
+      "fraction_of_budget": 0.03125202655792236
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 5,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 28,
+      "unclaimed": "262173/8388608",
+      "fraction_of_budget": 0.03125345706939697
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 5,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 114,
+      "unclaimed": "1048605/1099511627776",
+      "fraction_of_budget": 0.03125086426734924
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 6,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 29,
+      "unclaimed": "65543/2097152",
+      "fraction_of_budget": 0.03125333786010742
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 6,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 115,
+      "unclaimed": "4194405/4398046511104",
+      "fraction_of_budget": 0.03125075250864029
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 7,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 30,
+      "unclaimed": "1048641/33554432",
+      "fraction_of_budget": 0.0312519371509552
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 7,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 116,
+      "unclaimed": "4194397/4398046511104",
+      "fraction_of_budget": 0.031250692903995514
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 8,
+      "bits": 0,
+      "denominator_bits": 26,
+      "nodes": 31,
+      "unclaimed": "1048609/33554432",
+      "fraction_of_budget": 0.031250983476638794
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 8,
+      "bits": 15,
+      "denominator_bits": 43,
+      "nodes": 117,
+      "unclaimed": "2097171/2199023255552",
+      "fraction_of_budget": 0.03125028312206268
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 9,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 9,
+      "k": 9,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 9,
+      "nodes": 0,
+      "unclaimed": "3/512",
+      "fraction_of_budget": 0.1875
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 25,
+      "nodes": 0,
+      "unclaimed": "1/16777216",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 35,
+      "unclaimed": "524443/536870912",
+      "fraction_of_budget": 0.031259238719940186
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 135,
+      "unclaimed": "2097345/140737488355328",
+      "fraction_of_budget": 0.03125287592411041
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 36,
+      "unclaimed": "524431/536870912",
+      "fraction_of_budget": 0.03125852346420288
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 136,
+      "unclaimed": "2097311/140737488355328",
+      "fraction_of_budget": 0.03125236928462982
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 4,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 37,
+      "unclaimed": "1048663/1073741824",
+      "fraction_of_budget": 0.03125259280204773
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 4,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 137,
+      "unclaimed": "1048611/70368744177664",
+      "fraction_of_budget": 0.03125104308128357
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 5,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 40,
+      "unclaimed": "1048559/1073741824",
+      "fraction_of_budget": 0.03124949336051941
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 5,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 142,
+      "unclaimed": "2097213/140737488355328",
+      "fraction_of_budget": 0.031250908970832825
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 6,
+      "bits": 5,
+      "denominator_bits": 31,
+      "nodes": 58,
+      "unclaimed": "1048621/1073741824",
+      "fraction_of_budget": 0.031251341104507446
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 6,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 143,
+      "unclaimed": "2097205/140737488355328",
+      "fraction_of_budget": 0.031250789761543274
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 7,
+      "bits": 5,
+      "denominator_bits": 31,
+      "nodes": 59,
+      "unclaimed": "1048615/1073741824",
+      "fraction_of_budget": 0.03125116229057312
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 7,
+      "bits": 21,
+      "denominator_bits": 49,
+      "nodes": 178,
+      "unclaimed": "2097175/140737488355328",
+      "fraction_of_budget": 0.03125034272670746
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 8,
+      "bits": 5,
+      "denominator_bits": 32,
+      "nodes": 60,
+      "unclaimed": "4194371/4294967296",
+      "fraction_of_budget": 0.031250499188899994
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 8,
+      "bits": 21,
+      "denominator_bits": 49,
+      "nodes": 179,
+      "unclaimed": "8388691/562949953421312",
+      "fraction_of_budget": 0.03125030919909477
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 9,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 9,
+      "k": 9,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 1,
+      "bits": 0,
+      "denominator_bits": 4,
+      "nodes": 0,
+      "unclaimed": "3/8",
+      "fraction_of_budget": 0.375
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 1,
+      "bits": 15,
+      "denominator_bits": 19,
+      "nodes": 0,
+      "unclaimed": "1/65536",
+      "fraction_of_budget": 0.5
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 2,
+      "bits": 0,
+      "denominator_bits": 23,
+      "nodes": 25,
+      "unclaimed": "262317/8388608",
+      "fraction_of_budget": 0.031270623207092285
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 2,
+      "bits": 15,
+      "denominator_bits": 40,
+      "nodes": 84,
+      "unclaimed": "262195/274877906944",
+      "fraction_of_budget": 0.03125607967376709
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 3,
+      "bits": 0,
+      "denominator_bits": 24,
+      "nodes": 26,
+      "unclaimed": "131103/4194304",
+      "fraction_of_budget": 0.03125739097595215
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 3,
+      "bits": 15,
+      "denominator_bits": 41,
+      "nodes": 85,
+      "unclaimed": "2097333/2199023255552",
+      "fraction_of_budget": 0.031252697110176086
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 4,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 27,
+      "unclaimed": "1048705/33554432",
+      "fraction_of_budget": 0.03125384449958801
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 4,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 113,
+      "unclaimed": "131077/137438953472",
+      "fraction_of_budget": 0.03125119209289551
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 5,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 28,
+      "unclaimed": "1048691/33554432",
+      "fraction_of_budget": 0.031253427267074585
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 5,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 114,
+      "unclaimed": "2097221/2199023255552",
+      "fraction_of_budget": 0.031251028180122375
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 6,
+      "bits": 0,
+      "denominator_bits": 25,
+      "nodes": 29,
+      "unclaimed": "131089/4194304",
+      "fraction_of_budget": 0.03125405311584473
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 6,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 115,
+      "unclaimed": "2097211/2199023255552",
+      "fraction_of_budget": 0.03125087916851044
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 7,
+      "bits": 0,
+      "denominator_bits": 26,
+      "nodes": 30,
+      "unclaimed": "262175/8388608",
+      "fraction_of_budget": 0.031253695487976074
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 7,
+      "bits": 15,
+      "denominator_bits": 42,
+      "nodes": 116,
+      "unclaimed": "524301/549755813888",
+      "fraction_of_budget": 0.03125077486038208
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 8,
+      "bits": 0,
+      "denominator_bits": 26,
+      "nodes": 31,
+      "unclaimed": "524309/16777216",
+      "fraction_of_budget": 0.03125125169754028
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 8,
+      "bits": 15,
+      "denominator_bits": 43,
+      "nodes": 117,
+      "unclaimed": "8388697/8796093022208",
+      "fraction_of_budget": 0.03125033155083656
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 9,
+      "bits": 0,
+      "denominator_bits": 26,
+      "nodes": 32,
+      "unclaimed": "2097219/67108864",
+      "fraction_of_budget": 0.03125099837779999
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 9,
+      "bits": 15,
+      "denominator_bits": 43,
+      "nodes": 118,
+      "unclaimed": "8388685/8796093022208",
+      "fraction_of_budget": 0.03125028684735298
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 10,
+      "bits": 0,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "equal",
+      "n": 10,
+      "k": 10,
+      "bits": 15,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 1,
+      "bits": 5,
+      "denominator_bits": 9,
+      "nodes": 0,
+      "unclaimed": "5/512",
+      "fraction_of_budget": 0.3125
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 1,
+      "bits": 21,
+      "denominator_bits": 25,
+      "nodes": 0,
+      "unclaimed": "3/16777216",
+      "fraction_of_budget": 0.375
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 2,
+      "bits": 5,
+      "denominator_bits": 29,
+      "nodes": 35,
+      "unclaimed": "524459/536870912",
+      "fraction_of_budget": 0.03126019239425659
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 2,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 135,
+      "unclaimed": "2097371/140737488355328",
+      "fraction_of_budget": 0.03125326335430145
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 3,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 36,
+      "unclaimed": "524373/536870912",
+      "fraction_of_budget": 0.03125506639480591
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 3,
+      "bits": 21,
+      "denominator_bits": 47,
+      "nodes": 136,
+      "unclaimed": "524333/35184372088832",
+      "fraction_of_budget": 0.03125268220901489
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 4,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 37,
+      "unclaimed": "262173/268435456",
+      "fraction_of_budget": 0.03125345706939697
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 4,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 137,
+      "unclaimed": "4194467/281474976710656",
+      "fraction_of_budget": 0.0312512144446373
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 5,
+      "bits": 5,
+      "denominator_bits": 30,
+      "nodes": 40,
+      "unclaimed": "524171/536870912",
+      "fraction_of_budget": 0.03124302625656128
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 5,
+      "bits": 21,
+      "denominator_bits": 48,
+      "nodes": 142,
+      "unclaimed": "1048613/70368744177664",
+      "fraction_of_budget": 0.031251102685928345
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 6,
+      "bits": 5,
+      "denominator_bits": 31,
+      "nodes": 58,
+      "unclaimed": "131079/134217728",
+      "fraction_of_budget": 0.03125166893005371
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 6,
+      "bits": 21,
+      "denominator_bits": 49,
+      "nodes": 143,
+      "unclaimed": "65537/4398046511104",
+      "fraction_of_budget": 0.0312504768371582
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 7,
+      "bits": 5,
+      "denominator_bits": 32,
+      "nodes": 59,
+      "unclaimed": "131075/134217728",
+      "fraction_of_budget": 0.031250715255737305
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 7,
+      "bits": 21,
+      "denominator_bits": 49,
+      "nodes": 178,
+      "unclaimed": "8388725/562949953421312",
+      "fraction_of_budget": 0.03125043585896492
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 8,
+      "bits": 5,
+      "denominator_bits": 32,
+      "nodes": 60,
+      "unclaimed": "262149/268435456",
+      "fraction_of_budget": 0.031250596046447754
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 8,
+      "bits": 21,
+      "denominator_bits": 49,
+      "nodes": 179,
+      "unclaimed": "8388707/562949953421312",
+      "fraction_of_budget": 0.03125036880373955
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 9,
+      "bits": 5,
+      "denominator_bits": 32,
+      "nodes": 61,
+      "unclaimed": "4194371/4294967296",
+      "fraction_of_budget": 0.031250499188899994
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 9,
+      "bits": 21,
+      "denominator_bits": 49,
+      "nodes": 180,
+      "unclaimed": "4194347/281474976710656",
+      "fraction_of_budget": 0.03125032037496567
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 10,
+      "bits": 5,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "positive",
+      "n": 10,
+      "k": 10,
+      "bits": 21,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 1,
+      "bits": 9,
+      "denominator_bits": 13,
+      "nodes": 0,
+      "unclaimed": "1/8192",
+      "fraction_of_budget": 0.0625
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 1,
+      "bits": 28,
+      "denominator_bits": 32,
+      "nodes": 0,
+      "unclaimed": "1/4294967296",
+      "fraction_of_budget": 0.0625
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 2,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 66,
+      "unclaimed": "1068743/17179869184",
+      "fraction_of_budget": 0.03185102343559265
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 2,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 208,
+      "unclaimed": "1048933/9007199254740992",
+      "fraction_of_budget": 0.03126063942909241
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 3,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 67,
+      "unclaimed": "1048745/17179869184",
+      "fraction_of_budget": 0.03125503659248352
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 3,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 209,
+      "unclaimed": "2097269/18014398509481984",
+      "fraction_of_budget": 0.03125174343585968
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 4,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 68,
+      "unclaimed": "1048647/17179869184",
+      "fraction_of_budget": 0.031252115964889526
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 4,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 210,
+      "unclaimed": "8388797/72057594037927936",
+      "fraction_of_budget": 0.03125070407986641
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 5,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 69,
+      "unclaimed": "1048639/17179869184",
+      "fraction_of_budget": 0.031251877546310425
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 5,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 211,
+      "unclaimed": "8388773/72057594037927936",
+      "fraction_of_budget": 0.031250614672899246
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 6,
+      "bits": 9,
+      "denominator_bits": 36,
+      "nodes": 70,
+      "unclaimed": "4194415/68719476736",
+      "fraction_of_budget": 0.03125082701444626
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 6,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 212,
+      "unclaimed": "2097189/18014398509481984",
+      "fraction_of_budget": 0.03125055134296417
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 7,
+      "bits": 9,
+      "denominator_bits": 36,
+      "nodes": 71,
+      "unclaimed": "4194405/68719476736",
+      "fraction_of_budget": 0.03125075250864029
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 7,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 213,
+      "unclaimed": "8388737/72057594037927936",
+      "fraction_of_budget": 0.0312504805624485
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 8,
+      "bits": 9,
+      "denominator_bits": 36,
+      "nodes": 72,
+      "unclaimed": "4194389/68719476736",
+      "fraction_of_budget": 0.03125063329935074
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 8,
+      "bits": 28,
+      "denominator_bits": 57,
+      "nodes": 255,
+      "unclaimed": "16777339/144115188075855872",
+      "fraction_of_budget": 0.031250229105353355
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 9,
+      "bits": 9,
+      "denominator_bits": 36,
+      "nodes": 73,
+      "unclaimed": "524297/8589934592",
+      "fraction_of_budget": 0.03125053644180298
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 9,
+      "bits": 28,
+      "denominator_bits": 57,
+      "nodes": 256,
+      "unclaimed": "16777327/144115188075855872",
+      "fraction_of_budget": 0.031250206753611565
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 10,
+      "bits": 9,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 10,
+      "k": 10,
+      "bits": 28,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 1,
+      "bits": 9,
+      "denominator_bits": 12,
+      "nodes": 0,
+      "unclaimed": "1/4096",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 1,
+      "bits": 28,
+      "denominator_bits": 31,
+      "nodes": 0,
+      "unclaimed": "1/2147483648",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 2,
+      "bits": 9,
+      "denominator_bits": 33,
+      "nodes": 66,
+      "unclaimed": "534289/8589934592",
+      "fraction_of_budget": 0.03184610605239868
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 2,
+      "bits": 28,
+      "denominator_bits": 54,
+      "nodes": 208,
+      "unclaimed": "262207/2251799813685248",
+      "fraction_of_budget": 0.0312575101852417
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 3,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 67,
+      "unclaimed": "1063555/17179869184",
+      "fraction_of_budget": 0.03169640898704529
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 3,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 209,
+      "unclaimed": "2097539/18014398509481984",
+      "fraction_of_budget": 0.03125576674938202
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 4,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 68,
+      "unclaimed": "1059929/17179869184",
+      "fraction_of_budget": 0.031588345766067505
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 4,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 210,
+      "unclaimed": "262201/2251799813685248",
+      "fraction_of_budget": 0.031256794929504395
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 5,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 69,
+      "unclaimed": "2097245/34359738368",
+      "fraction_of_budget": 0.03125138580799103
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 5,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 211,
+      "unclaimed": "2097227/18014398509481984",
+      "fraction_of_budget": 0.03125111758708954
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 6,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 70,
+      "unclaimed": "2097221/34359738368",
+      "fraction_of_budget": 0.031251028180122375
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 6,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 212,
+      "unclaimed": "1048589/9007199254740992",
+      "fraction_of_budget": 0.03125038743019104
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 7,
+      "bits": 9,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 7,
+      "k": 7,
+      "bits": 28,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 1,
+      "bits": 9,
+      "denominator_bits": 12,
+      "nodes": 0,
+      "unclaimed": "1/4096",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 1,
+      "bits": 28,
+      "denominator_bits": 31,
+      "nodes": 0,
+      "unclaimed": "1/1073741824",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 2,
+      "bits": 9,
+      "denominator_bits": 33,
+      "nodes": 66,
+      "unclaimed": "524343/8589934592",
+      "fraction_of_budget": 0.031253278255462646
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 2,
+      "bits": 28,
+      "denominator_bits": 54,
+      "nodes": 208,
+      "unclaimed": "1048619/9007199254740992",
+      "fraction_of_budget": 0.03125128149986267
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 3,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 67,
+      "unclaimed": "524307/8589934592",
+      "fraction_of_budget": 0.03125113248825073
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 3,
+      "bits": 28,
+      "denominator_bits": 54,
+      "nodes": 209,
+      "unclaimed": "2097213/18014398509481984",
+      "fraction_of_budget": 0.031250908970832825
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 4,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 68,
+      "unclaimed": "1059867/17179869184",
+      "fraction_of_budget": 0.03158649802207947
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 4,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 210,
+      "unclaimed": "1048773/9007199254740992",
+      "fraction_of_budget": 0.031255871057510376
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 5,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 69,
+      "unclaimed": "2097207/34359738368",
+      "fraction_of_budget": 0.03125081956386566
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 5,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 211,
+      "unclaimed": "2097197/18014398509481984",
+      "fraction_of_budget": 0.03125067055225372
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 6,
+      "bits": 9,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 6,
+      "bits": 28,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 1,
+      "bits": 9,
+      "denominator_bits": 12,
+      "nodes": 0,
+      "unclaimed": "1/4096",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 1,
+      "bits": 28,
+      "denominator_bits": 31,
+      "nodes": 0,
+      "unclaimed": "1/2147483648",
+      "fraction_of_budget": 0.125
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 2,
+      "bits": 9,
+      "denominator_bits": 33,
+      "nodes": 66,
+      "unclaimed": "267197/4294967296",
+      "fraction_of_budget": 0.0318523645401001
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 2,
+      "bits": 28,
+      "denominator_bits": 54,
+      "nodes": 208,
+      "unclaimed": "2097913/18014398509481984",
+      "fraction_of_budget": 0.03126133978366852
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 3,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 67,
+      "unclaimed": "1048671/17179869184",
+      "fraction_of_budget": 0.03125283122062683
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 3,
+      "bits": 28,
+      "denominator_bits": 54,
+      "nodes": 209,
+      "unclaimed": "2097295/18014398509481984",
+      "fraction_of_budget": 0.03125213086605072
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 4,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 68,
+      "unclaimed": "1048651/17179869184",
+      "fraction_of_budget": 0.03125223517417908
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 4,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 210,
+      "unclaimed": "1048605/9007199254740992",
+      "fraction_of_budget": 0.03125086426734924
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 5,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 69,
+      "unclaimed": "524303/8589934592",
+      "fraction_of_budget": 0.03125089406967163
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 5,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 211,
+      "unclaimed": "4194399/36028797018963968",
+      "fraction_of_budget": 0.03125070780515671
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 6,
+      "bits": 9,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 6,
+      "k": 6,
+      "bits": 28,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 1,
+      "bits": 9,
+      "denominator_bits": 13,
+      "nodes": 0,
+      "unclaimed": "1/8192",
+      "fraction_of_budget": 0.0625
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 1,
+      "bits": 28,
+      "denominator_bits": 32,
+      "nodes": 0,
+      "unclaimed": "1/4294967296",
+      "fraction_of_budget": 0.0625
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 2,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 66,
+      "unclaimed": "1068531/17179869184",
+      "fraction_of_budget": 0.03184470534324646
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 2,
+      "bits": 28,
+      "denominator_bits": 54,
+      "nodes": 208,
+      "unclaimed": "2097679/18014398509481984",
+      "fraction_of_budget": 0.03125785291194916
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 3,
+      "bits": 9,
+      "denominator_bits": 34,
+      "nodes": 67,
+      "unclaimed": "1063573/17179869184",
+      "fraction_of_budget": 0.03169694542884827
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 3,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 209,
+      "unclaimed": "1048641/9007199254740992",
+      "fraction_of_budget": 0.0312519371509552
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 4,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 68,
+      "unclaimed": "1059861/17179869184",
+      "fraction_of_budget": 0.03158631920814514
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 4,
+      "bits": 28,
+      "denominator_bits": 55,
+      "nodes": 210,
+      "unclaimed": "4194613/36028797018963968",
+      "fraction_of_budget": 0.03125230222940445
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 5,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 69,
+      "unclaimed": "1048645/17179869184",
+      "fraction_of_budget": 0.03125205636024475
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 5,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 211,
+      "unclaimed": "8388771/72057594037927936",
+      "fraction_of_budget": 0.03125060722231865
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 6,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 70,
+      "unclaimed": "1048615/17179869184",
+      "fraction_of_budget": 0.03125116229057312
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 6,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 212,
+      "unclaimed": "8388723/72057594037927936",
+      "fraction_of_budget": 0.03125042840838432
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 7,
+      "bits": 9,
+      "denominator_bits": 35,
+      "nodes": 71,
+      "unclaimed": "32769/536870912",
+      "fraction_of_budget": 0.031250953674316406
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 7,
+      "bits": 28,
+      "denominator_bits": 56,
+      "nodes": 213,
+      "unclaimed": "4194351/36028797018963968",
+      "fraction_of_budget": 0.031250350177288055
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 8,
+      "bits": 9,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "skew",
+      "n": 8,
+      "k": 8,
+      "bits": 28,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 1,
+      "bits": 48,
+      "denominator_bits": 51,
+      "nodes": 0,
+      "unclaimed": "3/2251799813685248",
+      "fraction_of_budget": 0.375
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 1,
+      "bits": 83,
+      "denominator_bits": 86,
+      "nodes": 0,
+      "unclaimed": "1/38685626227668133590597632",
+      "fraction_of_budget": 0.25
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 2,
+      "bits": 48,
+      "denominator_bits": 75,
+      "nodes": 430,
+      "unclaimed": "4194457/37778931862957161709568",
+      "fraction_of_budget": 0.03125113993883133
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 2,
+      "bits": 83,
+      "denominator_bits": 111,
+      "nodes": 1070,
+      "unclaimed": "4194417/1298074214633706907132624082305024",
+      "fraction_of_budget": 0.03125084191560745
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 3,
+      "bits": 48,
+      "denominator_bits": 75,
+      "nodes": 431,
+      "unclaimed": "1048605/9444732965739290427392",
+      "fraction_of_budget": 0.03125086426734924
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 3,
+      "bits": 83,
+      "denominator_bits": 111,
+      "nodes": 1071,
+      "unclaimed": "8388783/2596148429267413814265248164610048",
+      "fraction_of_budget": 0.03125065192580223
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 4,
+      "bits": 48,
+      "denominator_bits": 76,
+      "nodes": 432,
+      "unclaimed": "4194347/37778931862957161709568",
+      "fraction_of_budget": 0.03125032037496567
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 4,
+      "bits": 83,
+      "denominator_bits": 112,
+      "nodes": 1072,
+      "unclaimed": "16777341/5192296858534827628530496329220096",
+      "fraction_of_budget": 0.031250232830643654
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 5,
+      "bits": 48,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    },
+    {
+      "case": "precision",
+      "n": 5,
+      "k": 5,
+      "bits": 83,
+      "denominator_bits": 0,
+      "nodes": 0,
+      "unclaimed": "0",
+      "fraction_of_budget": 0.0
+    }
+  ]
+}

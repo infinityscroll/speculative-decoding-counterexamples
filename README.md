@@ -1,4 +1,15 @@
-# A speculative-decoding optimum calculation can be arbitrarily inaccurate
+# Verifying multiple drafts without replacement
+
+**December 2026 update.** [Hu et al., revision 2](https://arxiv.org/pdf/2502.18779v2#page=11) distinguish successive sampling from conditional Poisson sampling and acknowledge Jitendra Prajapati's report. The counterexamples below concern the original paper.
+
+The [new verifier](verifier/README.md) goes from calculating the best possible one-step acceptance rate to choosing an output token. Its [proposed proof](verifier/THEOREM.md) covers any number of distinct successive draws. Exact checks matched maximum flow in 215 small cases. [Whisper and Pythia replays](verifier/REPLAY.md) test the bounded version at vocabulary scale. This is a Codex-developed research prototype awaiting independent review.
+
+~~~sh
+python3 -B verifier/demo.py
+sh verifier/check.sh
+~~~
+
+## The original optimum calculation
 
 An exact counterexample family contradicts the without-replacement optimum calculation in Hu et al., *Towards Optimal Multi-draft Speculative Decoding* (ICLR 2025). The published formula returns 100% while the actual optimum can approach zero under the paper's stated sampling law. An eight-token instance gives 100% versus 79.9555%.
 
