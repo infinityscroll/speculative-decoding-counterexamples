@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8f4">
+<meta name="description" content="A live four-token calculation shows why two ways of sampling without replacement lead to different acceptance rates in speculative decoding. Includes a Whisper example and a reference verifier.">
+<title>Two ways to draft a token · Jitendra Prajapati</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="solver.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+<a class="author" href="https://github.com/infinityscroll"><span class="sign" aria-hidden="true">∑</span> Jitendra Prajapati</a>
+<a class="source" href="https://github.com/infinityscroll/speculative-decoding-counterexamples/tree/main/verifier">Verifier &amp; proof ↗</a>
+</header>
+<main>
+<div class="intro">
+<p class="label">Speculative decoding &nbsp; / &nbsp; Interactive note</p>
+<h1>Two ways to draft a token</h1>
+<p>A small model proposes several different tokens for one position. A large model must preserve its own output probabilities. How often can it reuse a proposal? Even with the same weights, the way you sample can change the answer.</p>
+</div>
+<div class="presets" role="group" aria-label="Choose an example">
+<button data-preset="0">Original example</button>
+<button data-preset="1">Reverse the gap</button>
+<button data-preset="2">Two drafts</button>
+<button data-preset="3">Equal weights</button>
+</div>
+<section class="paper">
+<div class="control">
+<div class="title"><h2>Token weights</h2><button id="reset" class="link">Reset</button></div>
+<div class="row labels"><span>Token</span><span>Target <i>p</i></span><span>Draft <i>q</i></span></div>
+<div id="weights"></div>
+<div class="title draws"><strong>Drafts</strong><div role="group" aria-label="Number of drafts" id="draws"><button>1</button><button>2</button><button>3</button></div></div>
+<p class="small">Edit any weight from 1 to 99. Each column is normalized separately.</p>
+</div>
+<div class="plot">
+<div class="title"><h2>Best possible hit rate</h2><button id="share" class="link">Copy link</button></div>
+<div id="out" aria-live="polite"></div>
+<div id="takeaway"></div>
+</div>
+</section>
+<div class="open" id="explanation"></div>
+<details>
+<summary>Check all proposal sets</summary>
+<p>Each row shows the probability of drawing exactly that unordered set. The calculator adds the probabilities of every possible order using integer fractions.</p>
+<table><thead><tr><th>Set</th><th>Successive</th><th>Conditional Poisson</th></tr></thead><tbody id="sets"></tbody></table>
+<p>For each of the 16 subsets H of the vocabulary, subtract the target mass of H from the probability that all drafts fall in H. The largest excess is the unavoidable miss probability. Subtract it from one to obtain the best possible hit rate. This finite calculation evaluates the bound. The <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/blob/main/verifier/THEOREM.md">new verifier</a> addresses how to sample a token that attains it under successive sampling.</p>
+</details>
+<section class="story">
+<p class="label">From four tokens to 50,173</p>
+<h2>Does it matter for speech?</h2>
+<p>For one prediction from Whisper tiny.en and small.en, every valid verifier using successive drafts hits above <strong>97.48%</strong>. Even the best verifier using conditional Poisson drafts stays below <strong>92.01%</strong>. That gap exceeds 5.48 percentage points.</p>
+<p>This example was selected after screening 240 predictions. It shows a separation on one input. We have no estimate here of how often this happens in production or what it means for latency.</p>
+<a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/tree/main/whisper">Check the speech example with Python ↗</a>
+</section>
+<section class="story">
+<p class="label">Background</p>
+<h2>From a correction to a verifier</h2>
+<p>The <a href="https://arxiv.org/pdf/2502.18779v2#page=11">revised paper by Hu et al.</a> credits Jitendra Prajapati for identifying the confusion between the two sampling laws and providing a counterexample. That credit concerns the original observation.</p>
+<p>Prajapati commissioned this follow-up. Codex developed the proposed algorithm, proof, implementations and interactive example. The verifier matched maximum flow on 215 small test cases. The general proof awaits independent review.</p>
+<a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.1.0">Download the verifier and six model checks ↗</a>
+</section>
+</main>
+<footer>14 December 2026 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/issues/new">Report a discrepancy ↗</a></footer>
+</body>
+</html>
