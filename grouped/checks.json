@@ -1,0 +1,12 @@
+{
+  "cases": 256,
+  "pure_ss_cases": 15,
+  "pure_iid_cases": 16,
+  "strict_mixed_cases": 225,
+  "matched_ss_optimum": 135,
+  "by_certificate": 135,
+  "mixed_ordered_paths": 42061,
+  "ss_ordered_paths": 12554,
+  "partitions": 619,
+  "max_smoke_error": 0.004066666666666666
+}

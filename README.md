@@ -1,6 +1,6 @@
 # Verifying multiple drafts without replacement
 
-[**Try the four-token calculator**](https://infinityscroll.github.io/speculative-decoding-counterexamples/) · [Reverse the gap](https://infinityscroll.github.io/speculative-decoding-counterexamples/#3,5,5,5,9,5,5,5,1) · [Download the verifier](https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.1.0)
+[**Try the four-token calculator**](https://infinityscroll.github.io/speculative-decoding-counterexamples/) · [Reverse the gap](https://infinityscroll.github.io/speculative-decoding-counterexamples/#3,5,5,5,9,5,5,5,1) · [Download the verifier](https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.2.0)
 
 The calculator enumerates both sampling laws using rational arithmetic. Run `python3 -B check_demo.py` with Node.js installed to compare it against an independently implemented maximum flow on 135 inputs under each law.
 
@@ -8,7 +8,16 @@ The calculator enumerates both sampling laws using rational arithmetic. Run `pyt
 
 The [new verifier](verifier/README.md) goes from calculating the best possible one-step acceptance rate to choosing an output token. Its [proposed proof](verifier/THEOREM.md) covers any number of distinct successive draws. Exact checks matched maximum flow in 215 small cases. [Whisper and Pythia replays](verifier/REPLAY.md) test the bounded version at vocabulary scale. This is a Codex-developed research prototype awaiting independent review.
 
-**Why the distinction matters in speech.** On [one retrospectively selected Whisper prediction](whisper/README.md), every valid coupling under successive sampling hits a proposal with probability above 97.48%. Under conditional Poisson sampling even the best coupling falls below 92.01%. The gap exceeds **5.48 percentage points** on that input. The standalone integer check uses the original float32 scores and the Python standard library.
+## Two ways to test the verifier
+
+* **[A tree with two proposals per node](univer/README.md).** On the UniVer reproduction's small synthetic fixture, replacing sequential RRSw with the joint selector raises expected accepted depth from **3.859 to 4.773 out of five** under fresh proposals and fixed node scores. Both methods reach depth five on the original fixed sample. The adapter calls the pinned upstream branch. This comparison concerns its RRSw baseline only.
+* **[Three proposals over a full vocabulary](grouped/README.md).** A new construction reduces the decision to 320 groups on five saved Whisper and Pythia inputs. Integer bounds put the guaranteed hit rate **within 0.0054 percentage points of optimal** on each input. The exact reference and the numerical C++ prototype have separate checks. No end-to-end speedup has been established.
+
+[How grouping preserves the target](grouped/GROUPS.md) · [Selective replacement proof](grouped/PROOF.md) · [Test the CPU implementation](grouped/fixtures.py)
+
+## Why the distinction matters in speech
+
+On [one retrospectively selected Whisper prediction](whisper/README.md), every valid coupling under successive sampling hits a proposal with probability above 97.48%. Under conditional Poisson sampling even the best coupling falls below 92.01%. The gap exceeds **5.48 percentage points** on that input. The standalone integer check uses the original float32 scores and the Python standard library.
 
 ~~~sh
 python3 -ISB whisper/verify.py

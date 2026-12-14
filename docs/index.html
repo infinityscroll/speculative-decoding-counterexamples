@@ -57,11 +57,25 @@
 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/tree/main/whisper">Check the speech example with Python ↗</a>
 </section>
 <section class="story">
+<p class="label">One decision at a time</p>
+<h2>Can a smaller table keep the right probabilities?</h2>
+<p>The new verifier keeps 64 likely drafts separate and groups the others by the ratio of target and draft probabilities. It splits a token between neighboring groups so its two original probabilities survive the grouping.</p>
+<p>On five saved Whisper and Pythia predictions, the 320-group method comes within <strong>0.0054 percentage points</strong> of the best possible hit rate with three successive drafts. Integer calculations bound the mathematical method. The C++ prototype is numerical.</p>
+<a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/tree/main/grouped">Run the five checks or inspect the proof ↗</a>
+</section>
+<section class="story">
+<p class="label">From one step to a tree</p>
+<h2>How far can a verifier follow the drafts?</h2>
+<p>In a synthetic tree with two proposals per step, a sequential verifier accepts <strong>3.86 of five</strong> edges on average. Choosing jointly raises that to <strong>4.77</strong>. Both use the same proposal law and preserve the target distribution.</p>
+<p>This experiment resamples proposals from fixed scores in a public UniVer reproduction. It compares the RRSw baseline with a joint selector. It does not measure language model throughput.</p>
+<a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/tree/main/univer">Reproduce the calculation and the 4,096-tree CPU run ↗</a>
+</section>
+<section class="story">
 <p class="label">Background</p>
 <h2>From a correction to a verifier</h2>
 <p>The <a href="https://arxiv.org/pdf/2502.18779v2#page=11">revised paper by Hu et al.</a> credits Jitendra Prajapati for identifying the confusion between the two sampling laws and providing a counterexample. That credit concerns the original observation.</p>
 <p>Prajapati commissioned this follow-up. Codex developed the proposed algorithm, proof, implementations and interactive example. The verifier matched maximum flow on 215 small test cases. The general proof awaits independent review.</p>
-<a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.1.0">Download the verifier and six model checks ↗</a>
+<a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/releases/tag/verifier-v0.2.0">Download the verifier and six model checks ↗</a>
 </section>
 </main>
 <footer>14 December 2026 <a href="https://github.com/infinityscroll/speculative-decoding-counterexamples/issues/new">Report a discrepancy ↗</a></footer>

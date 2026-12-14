@@ -1,0 +1,6 @@
+/sources/
+/clean/
+/unpacked/
+/local-test/
+__pycache__/
+*.zip
